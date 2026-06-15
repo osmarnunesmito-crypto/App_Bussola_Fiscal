@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bússola Fiscal</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+</head>
+<body>
+
+  <!-- ======= HEADER ======= -->
+  <header class="header">
+    <div class="header__inner">
+      <div class="header__logo">
+        <span class="logo-icon">🧭</span>
+        <div class="logo-text">
+          <span class="logo-title">Bússola Fiscal</span>
+          <span class="logo-subtitle">Guia de Rotinas Digitais</span>
+        </div>
+      </div>
+      <nav class="header__nav">
+        <a href="#tutoriais" class="nav-link">Tutoriais</a>
+        <a href="#sobre" class="nav-link">Sobre</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ======= HERO ======= -->
+  <section class="hero">
+    <div class="hero__inner">
+      <h1 class="hero__title">
+        Nunca mais erre uma<br />
+        <span class="highlight">obrigação fiscal digital.</span>
+      </h1>
+      <p class="hero__desc">
+        Guias passo a passo para eCAC, Nota Manaus, Simples Nacional e muito
+        mais. Claros, seguros e atualizados.
+      </p>
+
+      <!-- ======= SELETOR CENTRAL ======= -->
+      <div class="selector-card" id="tutoriais">
+        <div class="selector-row">
+          <div class="selector-group">
+            <label for="sel-plataforma" class="selector-label">
+              📌 1. Escolha a Plataforma
+            </label>
+            <select id="sel-plataforma" class="selector-select">
+              <option value="">— Selecione —</option>
+            </select>
+          </div>
+
+          <div class="selector-divider">→</div>
+
+          <div class="selector-group">
+            <label for="sel-tarefa" class="selector-label">
+              📋 2. Escolha a Tarefa
+            </label>
+            <select id="sel-tarefa" class="selector-select" disabled>
+              <option value="">— Primeiro escolha a plataforma —</option>
+            </select>
+          </div>
+
+          <button class="btn-primary" id="btn-carregar" disabled>
+            Ver Guia →
+          </button>
+        </div>
+
+        <!-- Busca rápida -->
+        <div class="search-row">
+          <input
+            type="text"
+            id="busca"
+            class="search-input"
+            placeholder="🔍  Busca rápida: ex. 'DAS', 'retenção', 'certidão'..."
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= RESULTADOS DE BUSCA ======= -->
+  <section class="search-results hidden" id="search-results">
+    <div class="container">
+      <h2 class="section-title">Resultados da Busca</h2>
+      <div class="results-grid" id="results-grid"></div>
+    </div>
+  </section>
+
+  <!-- ======= TUTORIAL VIEWER ======= -->
+  <main class="tutorial-viewer hidden" id="tutorial-viewer">
+    <div class="container">
+
+      <!-- Breadcrumb -->
+      <nav class="breadcrumb" id="breadcrumb"></nav>
+
+      <!-- Cabeçalho do Tutorial -->
+      <div class="tutorial-header">
+        <div class="tutorial-header__meta">
+          <span class="badge" id="tut-plataforma"></span>
+        </div>
+        <h2 class="tutorial-title" id="tut-tarefa"></h2>
+        <p class="tutorial-objetivo" id="tut-objetivo"></p>
+      </div>
+
+      <!-- Layout em colunas -->
+      <div class="tutorial-layout">
+
+        <!-- Coluna Principal -->
+        <div class="tutorial-main">
+
+          <!-- Pré-requisitos -->
+          <div class="card card--gold" id="card-prereq">
+            <h3 class="card__title">✅ Pré-requisitos</h3>
+            <ul class="prereq-list" id="tut-prereq"></ul>
+          </div>
+
+          <!-- Passos -->
+          <div class="steps-container" id="tut-steps"></div>
+
+          <!-- Erros Comuns -->
+          <div class="card card--danger" id="card-erros">
+            <h3 class="card__title">🚫 Erros Comuns e Como Evitá-los</h3>
+            <div id="tut-erros"></div>
+          </div>
+
+          <!-- Fundamentação -->
+          <div class="card card--subtle" id="card-fund">
+            <h3 class="card__title">📖 Base Legal Simplificada</h3>
+            <p id="tut-fund"></p>
+          </div>
+
+        </div>
+
+        <!-- Sidebar -->
+        <aside class="tutorial-sidebar">
+
+          <!-- Progresso -->
+          <div class="sidebar-card">
+            <h4 class="sidebar-card__title">📊 Meu Progresso</h4>
+            <div class="progress-bar-wrap">
+              <div class="progress-bar" id="progress-bar"></div>
+            </div>
+            <p class="progress-label" id="progress-label">0 de 0 passos</p>
+            <button class="btn-secondary btn-block" id="btn-reset-progress">
+              Reiniciar progresso
+            </button>
+          </div>
+
+          <!-- Anotações -->
+          <div class="sidebar-card">
+            <h4 class="sidebar-card__title">📝 Minhas Anotações</h4>
+            <textarea
+              id="anotacao"
+              class="anotacao-textarea"
+              placeholder="Escreva suas observações sobre este tutorial..."
+            ></textarea>
+            <button class="btn-primary btn-block" id="btn-salvar-nota">
+              💾 Salvar Anotação
+            </button>
+            <span class="save-feedback hidden" id="save-feedback">✓ Salvo!</span>
+          </div>
+
+          <!-- Ações -->
+          <div class="sidebar-card">
+            <h4 class="sidebar-card__title">⚙️ Ações</h4>
+            <button class="btn-secondary btn-block" id="btn-imprimir">
+              🖨️ Imprimir / Salvar PDF
+            </button>
+            <button class="btn-secondary btn-block" id="btn-voltar">
+              ← Voltar ao início
+            </button>
+          </div>
+
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <!-- ======= SOBRE ======= -->
+  <section class="sobre" id="sobre">
+    <div class="container">
+      <div class="sobre__inner">
+        <div class="sobre__icon">🧭</div>
+        <div>
+          <h2 class="sobre__title">Por que o Bússola Fiscal?</h2>
+          <p class="sobre__text">
+            A burocracia digital brasileira custa horas preciosas de
+            empreendedores e profissionais. O Bússola Fiscal centraliza
+            tutoriais claros, com pontos de decisão críticos sinalizados,
+            para que você execute cada tarefa com segurança e sem retrabalho.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= FOOTER ======= -->
+  <footer class="footer">
+    <div class="container">
+      <p>
+        🧭 <strong>Bússola Fiscal</strong> — Guia de Rotinas Digitais &nbsp;|&nbsp;
+        Conteúdo informativo. Consulte sempre um contador habilitado para decisões complexas.
+      </p>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
